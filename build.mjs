@@ -1,6 +1,7 @@
 // Erzeugt index.html (Deutsch) und en/index.html (Englisch).
 // Texte ändern: hier bearbeiten, dann `node build.mjs` ausführen.
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 
 // Sobald eine Adresse feststeht, hier eintragen. Bei null zeigt die Seite «Bald …» ohne Link.
 const LINKS = {
@@ -295,8 +296,12 @@ ${waitlistScript(root)}
 `
 }
 
+// Hängt an jede Datei aus assets/ einen Prüfwert an (?v=…), damit Browser Änderungen sofort laden
+const versioned = html => html.replace(/(src|href)="((?:\.\.\/)?(assets\/[\w.-]+))"/g, (_, attr, path, file) =>
+  `${attr}="${path}?v=${createHash('sha256').update(readFileSync(new URL(file, import.meta.url))).digest('hex').slice(0, 8)}"`)
+
 mkdirSync(new URL('en/', import.meta.url), { recursive: true })
-writeFileSync(new URL('index.html', import.meta.url), page('de'))
-writeFileSync(new URL('en/index.html', import.meta.url), page('en'))
-writeFileSync(new URL('warteliste.html', import.meta.url), linkPage('de'))
-writeFileSync(new URL('en/waitlist.html', import.meta.url), linkPage('en'))
+writeFileSync(new URL('index.html', import.meta.url), versioned(page('de')))
+writeFileSync(new URL('en/index.html', import.meta.url), versioned(page('en')))
+writeFileSync(new URL('warteliste.html', import.meta.url), versioned(linkPage('de')))
+writeFileSync(new URL('en/waitlist.html', import.meta.url), versioned(linkPage('en')))
