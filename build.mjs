@@ -88,6 +88,18 @@ const page = lang => {
 <meta name="description" content="${t('Pasteray schickt Text vom iPhone mit einem Tipp auf deinen Windows-PC. Ende-zu-Ende verschlüsselt.', 'Pasteray sends text from your iPhone to your Windows PC with one tap. End-to-end encrypted.')}">
 <meta name="theme-color" content="#b3b3f0">
 <link rel="canonical" href="${SITE}${t('', 'en/')}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pasteray">
+<meta property="og:url" content="${SITE}${t('', 'en/')}">
+<meta property="og:locale" content="${t('de_CH', 'en_US')}">
+<meta property="og:title" content="${t('Pasteray: Text vom iPhone auf den PC', 'Pasteray: text from iPhone to PC')}">
+<meta property="og:description" content="${t('Ein Tipp, und dein Text ist auf dem Windows-PC. Ende-zu-Ende verschlüsselt. Trag dich in die Warteliste ein.', 'One tap and your text is on your Windows PC. End-to-end encrypted. Join the waitlist.')}">
+<meta property="og:image" content="${SITE}assets/share-${lang}.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${t('Pasteray auf iPhone und Windows-PC', 'Pasteray on an iPhone and a Windows PC')}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="de" href="${SITE}">
 <link rel="alternate" hreflang="en" href="${SITE}en/">
 <link rel="alternate" hreflang="x-default" href="${SITE}en/">
