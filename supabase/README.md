@@ -16,11 +16,34 @@
 
 `WAITLIST_SECRET` nicht mehr ändern: Sonst funktionieren Links in bereits verschickten Mails nicht mehr.
 
+## Wenn die alten API-Keys deaktiviert sind
+
+Die Edge Function verwendet `SUPABASE_ANON_KEY`, den alten JWT-Key, den Supabase automatisch bereitstellt.
+Ist er deaktiviert (Dashboard → Settings → API Keys), zeigt das Formular «Das hat nicht geklappt»,
+und in den Logs der Function steht `waitlist_join: 401 …`.
+
+Dann zusätzlich dieses Secret setzen: `PUBLISHABLE_KEY` = der öffentliche Key `sb_publishable_…`
+(derselbe wie in `build.mjs`). Er hat Vorrang vor dem alten Key. Nie `sb_secret_…` oder den Service-Key eintragen.
+
 # Beim App-Store-Start
 
 1. Secret `APP_STORE_URL` setzen (`https://apps.apple.com/…`).
 2. `./supabase/launch.sh` schickt Testmails an support@pasteray.com.
-3. `./supabase/launch.sh 150` sendet an höchstens 150 Personen. Täglich wiederholen, bis «Fertig» erscheint.
+3. `./supabase/launch.sh 100` sendet an höchstens 100 Personen. Täglich wiederholen, bis «Fertig» erscheint.
+
+**Am Start-Tag nicht mehr als das Tageslimit erlaubt:** Start-Mails zählen nicht ins 150er-Limit der
+Bestätigungs-Mails, laufen aber über dasselbe Postfach. Zusammen müssen sie unter dem Limit von
+Infomaniak bleiben (gleitende 24 Stunden, auch normale Mails von support@ zählen):
+
+| Limit bei Infomaniak | Start-Mails pro Tag, bei bis zu 150 Bestätigungen |
+|---|---|
+| 200 | höchstens 40 |
+| 500 | 100 ist sicher, höchstens 300 |
+
+Wie viele Adressen in den letzten 24 Stunden eine Bestätigungs-Mail bekommen haben:
+```sql
+select count(*) from public.waitlist where mail_sent_at > now() - interval '24 hours';
+```
 
 Niemand bekommt die Mail doppelt. Bricht der Versand mittendrin ab, zeigt diese Abfrage, bei wem er unklar ist:
 ```sql

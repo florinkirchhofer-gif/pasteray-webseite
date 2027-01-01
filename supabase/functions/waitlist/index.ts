@@ -12,6 +12,7 @@
 //   WAITLIST_SECRET  Zufallswert, sein SHA-256-Hash steht in public.waitlist_config
 //   LAUNCH_SECRET    anderer Zufallswert, nur für den Start-Versand
 //   APP_STORE_URL    erst beim Start setzen
+//   PUBLISHABLE_KEY  nur nötig, wenn die alten JWT-Keys im Projekt deaktiviert sind (sb_publishable_…)
 // SUPABASE_URL und SUPABASE_ANON_KEY stellt Supabase automatisch bereit.
 // Der Service-Key wird nicht verwendet.
 
@@ -26,13 +27,18 @@ const SITE = env("SITE_URL", "https://pasteray.com");
 const ORIGINS = [SITE, "https://www.pasteray.com"];
 const SECRET = env("WAITLIST_SECRET");
 const API = env("SUPABASE_URL");
-const KEY = env("SUPABASE_ANON_KEY");
+const KEY = env("PUBLISHABLE_KEY") || env("SUPABASE_ANON_KEY");
 
 // ---------- Datenbank: nur die freigegebenen Funktionen, mit dem öffentlichen Key ----------
 async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
   const res = await fetch(`${API}/rest/v1/rpc/${name}`, {
     method: "POST",
-    headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
+    headers: {
+      apikey: KEY,
+      // Nur der alte Key ist ein JWT, der neue gehört nicht in den Authorization-Header
+      ...(KEY.startsWith("sb_") ? {} : { Authorization: `Bearer ${KEY}` }),
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify({ p_secret: SECRET, ...args }),
   });
   const text = await res.text();
@@ -157,10 +163,13 @@ async function join(body: Record<string, unknown>, ip: string): Promise<Result> 
   const locale: Locale = body.locale === "de" ? "de" : "en";
   if (email.length > 254 || !EMAIL.test(email)) return [400, { error: "invalid_email" }];
 
+  // Ohne Adresse würden sich alle Besucher dasselbe Limit teilen, darum dann keines pro Anschluss
+  if (!ip) console.warn("join: keine IP-Adresse im Header, Limit pro Anschluss übersprungen");
+
   const [row] = await rpc<{ status: string; entry_id: string }[]>("waitlist_join", {
     p_email: email,
     p_locale: locale,
-    p_ip_hash: hmac(`ip:${ip}`),
+    p_ip_hash: ip ? hmac(`ip:${ip}`) : null,
   });
   if (row.status === "limited") return [429, { error: "limited" }];
   if (row.status === "skip") return [200, { ok: true }];
@@ -265,7 +274,8 @@ Deno.serve(async (req) => {
 
     switch (body.action) {
       case "join": {
-        const ip = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "";
+        const ip = req.headers.get("cf-connecting-ip")?.trim() ||
+          req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "";
         return reply(await join(body, ip));
       }
       case "confirm": return reply(await confirm(body.token));

@@ -63,6 +63,7 @@ end $$;
 
 -- Eintragen. Ergebnis: confirm (Bestätigungs-Mail senden), already (schon bestätigt, Hinweis-Mail
 -- senden), skip (keine Mail, kürzlich erst gesendet), limited (zu viele Anfragen).
+-- p_ip_hash = null (Adresse unbekannt): Das Limit pro Anschluss entfällt, das Limit von 150 gilt weiter.
 -- "limited" ist absichtlich kein Fehler: Ein Fehler würde das Mitzählen zurückrollen.
 create function public.waitlist_join(p_secret text, p_email text, p_locale text, p_ip_hash text)
 returns table(status text, entry_id uuid)
@@ -75,12 +76,15 @@ begin
   -- Nacheinander prüfen, sonst liessen sich die Limits mit parallelen Anfragen umgehen
   perform pg_advisory_xact_lock(hashtextextended('waitlist_join', 0));
 
-  insert into public.waitlist_attempts (ip_hash) values (p_ip_hash);
+  if p_ip_hash is not null then
+    insert into public.waitlist_attempts (ip_hash) values (p_ip_hash);
+  end if;
 
-  -- Höchstens 5 Anfragen pro Anschluss und Stunde
+  -- Höchstens 5 Anfragen pro Anschluss und Stunde (bei null findet der Vergleich nichts)
   if (select count(*) from public.waitlist_attempts a
        where a.ip_hash = p_ip_hash and a.attempted_at > now() - interval '1 hour') > 5
-  -- Höchstens 150 angeschriebene Adressen in 24 Stunden (Versandlimit von Infomaniak)
+  -- Höchstens 150 angeschriebene Adressen in 24 Stunden (Versandlimit von Infomaniak).
+  -- Start-Mails zählen hier nicht mit, siehe supabase/README.md
   or (select count(*) from public.waitlist w
        where w.mail_sent_at > now() - interval '24 hours') >= 150 then
     return query select 'limited'::text, null::uuid;
