@@ -11,6 +11,8 @@ const LINKS = {
   privacy: 'https://privacy.pasteray.com',
 }
 
+const SITE = 'https://pasteray.com/'
+
 const page = lang => {
   const t = (de, en) => (lang === 'de' ? de : en)
   const root = lang === 'de' ? '' : '../'
@@ -67,6 +69,10 @@ const page = lang => {
 <meta name="claude:search" content="${t('Landing Page für Pasteray, eine App, die Text vom iPhone verschlüsselt an einen Windows-PC sendet. Besucher probieren das Senden in einer Demo aus und lesen über Kopplung, Sendewege, Sicherheit und Pro. Lavendelfarbene Produktseite mit Illustrationen.', 'Landing page for Pasteray, an app that sends encrypted text from iPhone to a Windows PC. Visitors try sending in a demo and read about pairing, ways to send, security and Pro. Lavender product page with illustrations.')}">
 <meta name="description" content="${t('Pasteray schickt Text vom iPhone mit einem Tipp auf deinen Windows-PC. Ende-zu-Ende verschlüsselt.', 'Pasteray sends text from your iPhone to your Windows PC with one tap. End-to-end encrypted.')}">
 <meta name="theme-color" content="#b3b3f0">
+<link rel="canonical" href="${SITE}${t('', 'en/')}">
+<link rel="alternate" hreflang="de" href="${SITE}">
+<link rel="alternate" hreflang="en" href="${SITE}en/">
+<link rel="alternate" hreflang="x-default" href="${SITE}en/">
 <link rel="icon" href="${root}assets/icon.svg">
 <link rel="stylesheet" href="${root}assets/style.css">
 </head>
