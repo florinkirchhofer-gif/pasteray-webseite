@@ -6,9 +6,9 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 const LINKS = {
   appStore: null,
   windows: null,
-  imprint: null,
+  imprint: { de: 'https://privacy.pasteray.com/impressum.html', en: 'https://privacy.pasteray.com/legal.html' },
   contact: 'support@pasteray.com',
-  privacy: 'https://privacy.pasteray.com',
+  privacy: { de: 'https://privacy.pasteray.com/de.html', en: 'https://privacy.pasteray.com/' },
 }
 
 const SITE = 'https://pasteray.com/'
@@ -24,7 +24,6 @@ const page = lang => {
       ${download(LINKS.appStore, t('Im App Store laden', 'Get it on the App Store'), t('Bald im App Store', 'Coming soon to the App Store'))}
       ${download(LINKS.windows, t('Windows-App laden', 'Download for Windows'), t('Bald für Windows', 'Coming soon for Windows'))}
     </div>`
-  const footLink = (href, label) => href ? `<a href="${href}">${label}</a>` : `<span>${label} ${t('folgt', 'coming soon')}</span>`
 
   const samples = [
     t('Bahnhofstrasse 12, 8001 Zürich', '350 Fifth Avenue, New York'),
@@ -194,7 +193,7 @@ const page = lang => {
     <div><dt>${t('Sichere Kopplung', 'Secure pairing')}</dt><dd>${t('Der QR-Code bringt den Schlüssel direkt vom PC aufs iPhone. Koppelst du per Code, handeln die Geräte ihn per Diffie-Hellman aus und du vergleichst zusätzlich sechs Ziffern.', 'The QR code passes the key straight from your PC to your iPhone. If you pair by code, the devices agree on a key using Diffie-Hellman and you also compare six digits.')}</dd></div>
     <div><dt>${t('Nur der letzte Eintrag', 'Only the latest item')}</dt><dd>${t('Jede Sendung überschreibt die vorherige auf dem Server. Nach dem Entkoppeln ist auch sie gesperrt und wird automatisch gelöscht.', 'Each send overwrites the previous one on the server. Once you unpair, that one is locked too and then deleted automatically.')}</dd></div>
   </dl>
-  <p><a href="${LINKS.privacy}">${t('Datenschutzerklärung lesen', 'Read the privacy policy')}</a></p>
+  <p><a href="${LINKS.privacy[lang]}">${t('Datenschutzerklärung lesen', 'Read the privacy policy')}</a></p>
 </section>
 
 <section class="band pro" id="pro">
@@ -222,7 +221,7 @@ const page = lang => {
     <p>${t('Für iPhone und iPad mit Windows-PC. Auf Deutsch und Englisch, mit VoiceOver und grosser Schrift nutzbar.', 'For iPhone and iPad with a Windows PC. In English and German, with support for VoiceOver and larger text.')}</p></div>
     ${downloads}
   </div>
-  <div class="legal"><span>© 2027 Pasteray</span><a href="${LINKS.privacy}">${t('Datenschutz', 'Privacy')}</a>${footLink(LINKS.imprint, t('Impressum', 'Legal notice'))}<a href="mailto:${LINKS.contact}">${t('Kontakt', 'Contact')}: ${LINKS.contact}</a><a href="${other}" hreflang="${t('en', 'de')}">${t('English', 'Deutsch')}</a></div>
+  <div class="legal"><span>© 2027 Pasteray</span><a href="${LINKS.privacy[lang]}">${t('Datenschutz', 'Privacy')}</a><a href="${LINKS.imprint[lang]}">${t('Impressum', 'Legal notice')}</a><a href="mailto:${LINKS.contact}">${t('Kontakt', 'Contact')}: ${LINKS.contact}</a><a href="${other}" hreflang="${t('en', 'de')}">${t('English', 'Deutsch')}</a></div>
 </footer>
 <script>window.SAMPLES = ${JSON.stringify(samples)}</script>
 <script src="${root}assets/demo.js"></script>
