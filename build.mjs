@@ -7,7 +7,7 @@ const LINKS = {
   appStore: null,
   windows: null,
   imprint: null,
-  contact: null, // z. B. 'mailto:…'
+  contact: 'support@pasteray.com',
   privacy: 'https://privacy.pasteray.com',
 }
 
@@ -222,7 +222,7 @@ const page = lang => {
     <p>${t('Für iPhone und iPad mit Windows-PC. Auf Deutsch und Englisch, mit VoiceOver und grosser Schrift nutzbar.', 'For iPhone and iPad with a Windows PC. In English and German, with support for VoiceOver and larger text.')}</p></div>
     ${downloads}
   </div>
-  <div class="legal"><span>© 2027 Pasteray</span><a href="${LINKS.privacy}">${t('Datenschutz', 'Privacy')}</a>${footLink(LINKS.imprint, t('Impressum', 'Legal notice'))}${footLink(LINKS.contact, t('Kontakt', 'Contact'))}<a href="${other}" hreflang="${t('en', 'de')}">${t('English', 'Deutsch')}</a></div>
+  <div class="legal"><span>© 2027 Pasteray</span><a href="${LINKS.privacy}">${t('Datenschutz', 'Privacy')}</a>${footLink(LINKS.imprint, t('Impressum', 'Legal notice'))}<a href="mailto:${LINKS.contact}">${t('Kontakt', 'Contact')}: ${LINKS.contact}</a><a href="${other}" hreflang="${t('en', 'de')}">${t('English', 'Deutsch')}</a></div>
 </footer>
 <script>window.SAMPLES = ${JSON.stringify(samples)}</script>
 <script src="${root}assets/demo.js"></script>
