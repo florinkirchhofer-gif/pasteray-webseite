@@ -4,7 +4,7 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 
 // Sobald eine Adresse feststeht, hier eintragen. Bei null zeigt die Seite «Bald …» ohne Link.
 const LINKS = {
-  appStore: null,
+  appStore: null, // solange null, zeigt die Seite die Warteliste statt des App-Store-Knopfs
   windows: null,
   imprint: { de: 'https://privacy.pasteray.com/impressum.html', en: 'https://privacy.pasteray.com/legal.html' },
   contact: 'support@pasteray.com',
@@ -13,6 +13,13 @@ const LINKS = {
 
 const SITE = 'https://pasteray.com/'
 
+// Öffentliche Angaben zum Supabase-Projekt. Hier nie den Service-Key eintragen.
+const SUPABASE = {
+  url: 'https://aqqhcclhetjhsliqensw.supabase.co',
+  key: 'sb_publishable_USEik0V4EnFhef7_aG6JlA_isyEu7sr',
+}
+const waitlistScript = root => `<script src="${root}assets/waitlist.js" data-url="${SUPABASE.url}" data-key="${SUPABASE.key}"></script>`
+
 const page = lang => {
   const t = (de, en) => (lang === 'de' ? de : en)
   const root = lang === 'de' ? '' : '../'
@@ -20,10 +27,22 @@ const page = lang => {
   const q = s => t(`«${s}»`, `“${s}”`)
 
   const download = (href, live, soon) => href ? `<a class="btn" href="${href}">${live}</a>` : `<span class="soon">${soon}</span>`
-  const downloads = `<div class="downloads">
-      ${download(LINKS.appStore, t('Im App Store laden', 'Get it on the App Store'), t('Bald im App Store', 'Coming soon to the App Store'))}
-      ${download(LINKS.windows, t('Windows-App laden', 'Download for Windows'), t('Bald für Windows', 'Coming soon for Windows'))}
-    </div>`
+  const windows = download(LINKS.windows, t('Windows-App laden', 'Download for Windows'), t('Bald für Windows', 'Coming soon for Windows'))
+  const waitlist = id => `<form class="waitlist" novalidate data-locale="${lang}"
+        data-ok="${t('Fast geschafft: Bestätige noch den Link in der Mail, die wir dir gerade geschickt haben.', 'Almost done: confirm the link in the email we just sent you.')}"
+        data-invalid="${t('Bitte gib eine gültige E-Mail-Adresse ein.', 'Please enter a valid email address.')}"
+        data-limited="${t('Gerade gibt es zu viele Anfragen. Bitte versuche es später nochmals.', 'There are too many requests right now. Please try again later.')}"
+        data-error="${t('Das hat nicht geklappt. Bitte versuche es nochmals.', 'That didn’t work. Please try again.')}">
+        <label for="${id}">${t('Sag mir Bescheid, wenn Pasteray da ist', 'Let me know when Pasteray is here')}</label>
+        <div class="field"><input id="${id}" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="${t('Deine E-Mail', 'Your email')}" aria-describedby="${id}-msg"><button type="submit">${t('Eintragen', 'Notify me')}</button></div>
+        <div class="trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Website"></div>
+        <p class="msg" id="${id}-msg" role="status"></p>
+        <p class="fine">${t('Wir nutzen deine E-Mail nur, um dich über den Start zu informieren. Abmelden geht jederzeit.', 'We only use your email to tell you about the launch. Unsubscribe anytime.')} <a href="${LINKS.privacy[lang]}">${t('Datenschutz', 'Privacy')}</a></p>
+        <p class="count" data-text="${t('Schon {n} Leute warten auf Pasteray', '{n} people are already waiting for Pasteray')}" hidden></p>
+      </form>`
+  const cta = id => LINKS.appStore
+    ? `<div class="downloads"><a class="btn" href="${LINKS.appStore}">${t('Im App Store laden', 'Get it on the App Store')}</a>${windows}</div>`
+    : waitlist(id) + (LINKS.windows ? `<div class="downloads">${windows}</div>` : `<p class="stores">${t('Bald im App Store und für Windows', 'Coming soon to the App Store and for Windows')}</p>`)
 
   const samples = [
     t('Bahnhofstrasse 12, 8001 Zürich', '350 Fifth Avenue, New York'),
@@ -91,7 +110,7 @@ const page = lang => {
     <div class="copy">
       <h1>${t('Vom iPhone auf den PC.<br>In einer Sekunde.', 'From iPhone to PC.<br>In a second.')}</h1>
       <p class="lead">${t('Kopiere einen Text auf dem iPhone, tippe einmal, und er ist auf deinem Windows-PC. Ende-zu-Ende verschlüsselt.', 'Copy text on your iPhone, tap once, and it’s on your Windows PC. End-to-end encrypted.')}</p>
-      ${downloads}
+      ${cta('email-top')}
     </div>
     <div class="scene" id="demo">
       <div class="laptop">
@@ -219,12 +238,46 @@ const page = lang => {
     <img src="${root}assets/icon.svg" alt="" width="96" height="96">
     <div><h2>${t('Ein Tipp, und der Text ist drüben', 'One tap, and it’s on your PC')}</h2>
     <p>${t('Für iPhone und iPad mit Windows-PC. Auf Deutsch und Englisch, mit VoiceOver und grosser Schrift nutzbar.', 'For iPhone and iPad with a Windows PC. In English and German, with support for VoiceOver and larger text.')}</p></div>
-    ${downloads}
+    ${cta('email-end')}
   </div>
   <div class="legal"><span>© 2027 Pasteray</span><a href="${LINKS.privacy[lang]}">${t('Datenschutz', 'Privacy')}</a><a href="${LINKS.imprint[lang]}">${t('Impressum', 'Legal notice')}</a><a href="mailto:${LINKS.contact}">${t('Kontakt', 'Contact')}: ${LINKS.contact}</a><a href="${other}" hreflang="${t('en', 'de')}">${t('English', 'Deutsch')}</a></div>
 </footer>
 <script>window.SAMPLES = ${JSON.stringify(samples)}</script>
-<script src="${root}assets/demo.js"></script>
+<script src="${root}assets/demo.js"></script>${LINKS.appStore ? '' : '\n' + waitlistScript(root)}
+</body>
+</html>
+`
+}
+
+// Zielseite für die Links aus den Mails: #confirm=… und #unsubscribe=…
+const linkPage = lang => {
+  const t = (de, en) => (lang === 'de' ? de : en)
+  const root = lang === 'de' ? '' : '../'
+  const state = (name, title, text, button) => `<div data-state="${name}" hidden><h1>${title}</h1><p class="lead">${text}</p>${button ? `<button class="btn" type="button">${button}</button>` : `<a class="btn" href="./">${t('Zur Startseite', 'Go to the home page')}</a>`}</div>`
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${t('Pasteray Warteliste', 'Pasteray waitlist')}</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#b3b3f0">
+<link rel="icon" href="${root}assets/icon.svg">
+<link rel="stylesheet" href="${root}assets/style.css">
+</head>
+<body class="link">
+<main class="band" id="link">
+  <img src="${root}assets/icon.svg" alt="Pasteray" width="96" height="96">
+  ${state('confirm', t('E-Mail bestätigen', 'Confirm your email'), t('Ein Klick noch, dann sagen wir dir Bescheid, sobald Pasteray da ist.', 'One more click and we’ll let you know as soon as Pasteray is here.'), t('Bestätigen', 'Confirm'))}
+  ${state('unsubscribe', t('Von der Warteliste abmelden', 'Leave the waitlist'), t('Wir löschen deine E-Mail-Adresse und schreiben dir nicht mehr.', 'We’ll delete your email address and won’t write to you again.'), t('Abmelden', 'Unsubscribe'))}
+  ${state('confirm-done', t('Du bist dabei', 'You’re on the list'), t('Wir schreiben dir, sobald Pasteray da ist.', 'We’ll write to you as soon as Pasteray is here.'))}
+  ${state('unsubscribe-done', t('Du bist abgemeldet', 'You’re unsubscribed'), t('Deine E-Mail-Adresse ist gelöscht.', 'Your email address has been deleted.'))}
+  ${state('invalid', t('Dieser Link gilt nicht mehr', 'This link is no longer valid'), t('Bestätigungslinks gelten 7 Tage. Trag dich einfach nochmals ein.', 'Confirmation links are valid for 7 days. Just sign up again.'))}
+  <p class="msg" role="status" data-error="${t('Das hat nicht geklappt. Bitte versuche es nochmals.', 'That didn’t work. Please try again.')}"></p>
+  <noscript><p class="lead">${t('Bitte aktiviere JavaScript oder schreib an support@pasteray.com.', 'Please turn on JavaScript or write to support@pasteray.com.')}</p></noscript>
+</main>
+${waitlistScript(root)}
 </body>
 </html>
 `
@@ -233,3 +286,5 @@ const page = lang => {
 mkdirSync(new URL('en/', import.meta.url), { recursive: true })
 writeFileSync(new URL('index.html', import.meta.url), page('de'))
 writeFileSync(new URL('en/index.html', import.meta.url), page('en'))
+writeFileSync(new URL('warteliste.html', import.meta.url), linkPage('de'))
+writeFileSync(new URL('en/waitlist.html', import.meta.url), linkPage('en'))

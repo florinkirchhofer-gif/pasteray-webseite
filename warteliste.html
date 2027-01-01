@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasteray Warteliste</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#b3b3f0">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="link">
+<main class="band" id="link">
+  <img src="assets/icon.svg" alt="Pasteray" width="96" height="96">
+  <div data-state="confirm" hidden><h1>E-Mail bestätigen</h1><p class="lead">Ein Klick noch, dann sagen wir dir Bescheid, sobald Pasteray da ist.</p><button class="btn" type="button">Bestätigen</button></div>
+  <div data-state="unsubscribe" hidden><h1>Von der Warteliste abmelden</h1><p class="lead">Wir löschen deine E-Mail-Adresse und schreiben dir nicht mehr.</p><button class="btn" type="button">Abmelden</button></div>
+  <div data-state="confirm-done" hidden><h1>Du bist dabei</h1><p class="lead">Wir schreiben dir, sobald Pasteray da ist.</p><a class="btn" href="./">Zur Startseite</a></div>
+  <div data-state="unsubscribe-done" hidden><h1>Du bist abgemeldet</h1><p class="lead">Deine E-Mail-Adresse ist gelöscht.</p><a class="btn" href="./">Zur Startseite</a></div>
+  <div data-state="invalid" hidden><h1>Dieser Link gilt nicht mehr</h1><p class="lead">Bestätigungslinks gelten 7 Tage. Trag dich einfach nochmals ein.</p><a class="btn" href="./">Zur Startseite</a></div>
+  <p class="msg" role="status" data-error="Das hat nicht geklappt. Bitte versuche es nochmals."></p>
+  <noscript><p class="lead">Bitte aktiviere JavaScript oder schreib an support@pasteray.com.</p></noscript>
+</main>
+<script src="assets/waitlist.js" data-url="https://aqqhcclhetjhsliqensw.supabase.co" data-key="sb_publishable_USEik0V4EnFhef7_aG6JlA_isyEu7sr"></script>
+</body>
+</html>

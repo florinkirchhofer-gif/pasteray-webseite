@@ -1,0 +1,4 @@
+# Besucher der Website sind nicht angemeldet, darum ohne JWT-Prüfung.
+# Im Dashboard entspricht das: Edge Functions -> waitlist -> "Verify JWT" ausschalten.
+[functions.waitlist]
+verify_jwt = false

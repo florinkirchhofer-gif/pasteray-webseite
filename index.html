@@ -30,10 +30,18 @@
     <div class="copy">
       <h1>Vom iPhone auf den PC.<br>In einer Sekunde.</h1>
       <p class="lead">Kopiere einen Text auf dem iPhone, tippe einmal, und er ist auf deinem Windows-PC. Ende-zu-Ende verschlüsselt.</p>
-      <div class="downloads">
-      <span class="soon">Bald im App Store</span>
-      <span class="soon">Bald für Windows</span>
-    </div>
+      <form class="waitlist" novalidate data-locale="de"
+        data-ok="Fast geschafft: Bestätige noch den Link in der Mail, die wir dir gerade geschickt haben."
+        data-invalid="Bitte gib eine gültige E-Mail-Adresse ein."
+        data-limited="Gerade gibt es zu viele Anfragen. Bitte versuche es später nochmals."
+        data-error="Das hat nicht geklappt. Bitte versuche es nochmals.">
+        <label for="email-top">Sag mir Bescheid, wenn Pasteray da ist</label>
+        <div class="field"><input id="email-top" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="Deine E-Mail" aria-describedby="email-top-msg"><button type="submit">Eintragen</button></div>
+        <div class="trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Website"></div>
+        <p class="msg" id="email-top-msg" role="status"></p>
+        <p class="fine">Wir nutzen deine E-Mail nur, um dich über den Start zu informieren. Abmelden geht jederzeit. <a href="https://privacy.pasteray.com/de.html">Datenschutz</a></p>
+        <p class="count" data-text="Schon {n} Leute warten auf Pasteray" hidden></p>
+      </form><p class="stores">Bald im App Store und für Windows</p>
     </div>
     <div class="scene" id="demo">
       <div class="laptop">
@@ -161,14 +169,23 @@
     <img src="assets/icon.svg" alt="" width="96" height="96">
     <div><h2>Ein Tipp, und der Text ist drüben</h2>
     <p>Für iPhone und iPad mit Windows-PC. Auf Deutsch und Englisch, mit VoiceOver und grosser Schrift nutzbar.</p></div>
-    <div class="downloads">
-      <span class="soon">Bald im App Store</span>
-      <span class="soon">Bald für Windows</span>
-    </div>
+    <form class="waitlist" novalidate data-locale="de"
+        data-ok="Fast geschafft: Bestätige noch den Link in der Mail, die wir dir gerade geschickt haben."
+        data-invalid="Bitte gib eine gültige E-Mail-Adresse ein."
+        data-limited="Gerade gibt es zu viele Anfragen. Bitte versuche es später nochmals."
+        data-error="Das hat nicht geklappt. Bitte versuche es nochmals.">
+        <label for="email-end">Sag mir Bescheid, wenn Pasteray da ist</label>
+        <div class="field"><input id="email-end" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="Deine E-Mail" aria-describedby="email-end-msg"><button type="submit">Eintragen</button></div>
+        <div class="trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Website"></div>
+        <p class="msg" id="email-end-msg" role="status"></p>
+        <p class="fine">Wir nutzen deine E-Mail nur, um dich über den Start zu informieren. Abmelden geht jederzeit. <a href="https://privacy.pasteray.com/de.html">Datenschutz</a></p>
+        <p class="count" data-text="Schon {n} Leute warten auf Pasteray" hidden></p>
+      </form><p class="stores">Bald im App Store und für Windows</p>
   </div>
   <div class="legal"><span>© 2027 Pasteray</span><a href="https://privacy.pasteray.com/de.html">Datenschutz</a><a href="https://privacy.pasteray.com/impressum.html">Impressum</a><a href="mailto:support@pasteray.com">Kontakt: support@pasteray.com</a><a href="en/index.html" hreflang="en">English</a></div>
 </footer>
 <script>window.SAMPLES = ["Bahnhofstrasse 12, 8001 Zürich","https://de.wikipedia.org/wiki/Lavendel","Treffpunkt morgen um 9 Uhr beim Haupteingang.","Einkaufsliste: Milch, Brot, Kaffee"]</script>
 <script src="assets/demo.js"></script>
+<script src="assets/waitlist.js" data-url="https://aqqhcclhetjhsliqensw.supabase.co" data-key="sb_publishable_USEik0V4EnFhef7_aG6JlA_isyEu7sr"></script>
 </body>
 </html>

@@ -30,10 +30,18 @@
     <div class="copy">
       <h1>From iPhone to PC.<br>In a second.</h1>
       <p class="lead">Copy text on your iPhone, tap once, and it’s on your Windows PC. End-to-end encrypted.</p>
-      <div class="downloads">
-      <span class="soon">Coming soon to the App Store</span>
-      <span class="soon">Coming soon for Windows</span>
-    </div>
+      <form class="waitlist" novalidate data-locale="en"
+        data-ok="Almost done: confirm the link in the email we just sent you."
+        data-invalid="Please enter a valid email address."
+        data-limited="There are too many requests right now. Please try again later."
+        data-error="That didn’t work. Please try again.">
+        <label for="email-top">Let me know when Pasteray is here</label>
+        <div class="field"><input id="email-top" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="Your email" aria-describedby="email-top-msg"><button type="submit">Notify me</button></div>
+        <div class="trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Website"></div>
+        <p class="msg" id="email-top-msg" role="status"></p>
+        <p class="fine">We only use your email to tell you about the launch. Unsubscribe anytime. <a href="https://privacy.pasteray.com/">Privacy</a></p>
+        <p class="count" data-text="{n} people are already waiting for Pasteray" hidden></p>
+      </form><p class="stores">Coming soon to the App Store and for Windows</p>
     </div>
     <div class="scene" id="demo">
       <div class="laptop">
@@ -161,14 +169,23 @@
     <img src="../assets/icon.svg" alt="" width="96" height="96">
     <div><h2>One tap, and it’s on your PC</h2>
     <p>For iPhone and iPad with a Windows PC. In English and German, with support for VoiceOver and larger text.</p></div>
-    <div class="downloads">
-      <span class="soon">Coming soon to the App Store</span>
-      <span class="soon">Coming soon for Windows</span>
-    </div>
+    <form class="waitlist" novalidate data-locale="en"
+        data-ok="Almost done: confirm the link in the email we just sent you."
+        data-invalid="Please enter a valid email address."
+        data-limited="There are too many requests right now. Please try again later."
+        data-error="That didn’t work. Please try again.">
+        <label for="email-end">Let me know when Pasteray is here</label>
+        <div class="field"><input id="email-end" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="Your email" aria-describedby="email-end-msg"><button type="submit">Notify me</button></div>
+        <div class="trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Website"></div>
+        <p class="msg" id="email-end-msg" role="status"></p>
+        <p class="fine">We only use your email to tell you about the launch. Unsubscribe anytime. <a href="https://privacy.pasteray.com/">Privacy</a></p>
+        <p class="count" data-text="{n} people are already waiting for Pasteray" hidden></p>
+      </form><p class="stores">Coming soon to the App Store and for Windows</p>
   </div>
   <div class="legal"><span>© 2027 Pasteray</span><a href="https://privacy.pasteray.com/">Privacy</a><a href="https://privacy.pasteray.com/legal.html">Legal notice</a><a href="mailto:support@pasteray.com">Contact: support@pasteray.com</a><a href="../index.html" hreflang="de">Deutsch</a></div>
 </footer>
 <script>window.SAMPLES = ["350 Fifth Avenue, New York","https://en.wikipedia.org/wiki/Lavender","Meet tomorrow at 9 by the main entrance.","Shopping list: milk, bread, coffee"]</script>
 <script src="../assets/demo.js"></script>
+<script src="../assets/waitlist.js" data-url="https://aqqhcclhetjhsliqensw.supabase.co" data-key="sb_publishable_USEik0V4EnFhef7_aG6JlA_isyEu7sr"></script>
 </body>
 </html>
