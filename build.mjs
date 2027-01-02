@@ -35,6 +35,7 @@ const page = lang => {
         data-limited="${t('Gerade gibt es zu viele Anfragen. Bitte versuche es später nochmals.', 'There are too many requests right now. Please try again later.')}"
         data-error="${t('Das hat nicht geklappt. Bitte versuche es nochmals.', 'That didn’t work. Please try again.')}">
         <label for="${id}">${t('Sag mir Bescheid, wenn Pasteray da ist', 'Let me know when Pasteray is here')}</label>
+        <p class="beta-offer"><span aria-hidden="true">🎁</span> ${t('Die ersten 10, die die Beta testen und Feedback geben, bekommen ab dem Start <strong>4 Monate Pro gratis</strong>.', 'The first 10 people to test the beta and share feedback get <strong>4 months of Pro for free</strong> at launch.')}</p>
         <div class="field"><input id="${id}" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="${t('Deine E-Mail', 'Your email')}" aria-describedby="${id}-msg"><button type="submit">${t('Eintragen', 'Notify me')}</button></div>
         <div class="trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Website"></div>
         <p class="msg" id="${id}-msg" role="status"></p>
