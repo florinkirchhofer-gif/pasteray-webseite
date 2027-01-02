@@ -257,6 +257,7 @@ const page = lang => {
 </footer>
 <script>window.SAMPLES = ${JSON.stringify(samples)}</script>
 <script src="${root}assets/demo.js"></script>${LINKS.appStore ? '' : '\n' + waitlistScript(root)}
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e3502f13ccca48148b7555134f952307"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 `
